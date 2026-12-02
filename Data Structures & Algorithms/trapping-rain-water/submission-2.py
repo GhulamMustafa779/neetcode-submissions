@@ -1,0 +1,22 @@
+class Solution:
+    def trap(self, height: List[int]) -> int:
+        if len(height) <= 2:
+            return 0
+
+        size = len(height) - 1
+        l, r = 0, size 
+        lmax = height[0]
+        rmax = height[size]
+        res = 0
+
+        while l < r:
+            if lmax < rmax:
+                l += 1
+                lmax = max(lmax, height[l])
+                res += lmax - height[l]
+            else:
+                r -= 1
+                rmax = max(rmax, height[r])
+                res += rmax - height[r]
+            
+        return res
